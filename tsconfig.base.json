@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "esnext",
+    "strict": true,
+    "noImplicitAny": true,
+  },
+  "exclude": [
+    "node_modules"
+  ],
+  "include": [
+    "apps/**/*.ts",
+    "packages/**/*.ts"
+  ],
+}
