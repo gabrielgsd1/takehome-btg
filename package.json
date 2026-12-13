@@ -1,0 +1,23 @@
+{
+  "name": "takehome-btg",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "pnpm --parallel --filter server --filter fe dev",
+    "dev:server": "pnpm --filter server dev",
+    "dev:fe": "pnpm --filter fe dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.10.0",
+      "onFail": "download"
+    }
+  },
+  "type": "module"
+}
