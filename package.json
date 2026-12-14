@@ -5,7 +5,7 @@
   "main": "index.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "pnpm --parallel --filter server --filter fe dev",
+    "dev": "pnpm --filter @takehome-btg/schema build && pnpm --parallel --filter @takehome-btg/schema --filter server --filter fe dev",
     "dev:server": "pnpm --filter server dev",
     "dev:fe": "pnpm --filter fe dev"
   },
@@ -19,5 +19,12 @@
       "onFail": "download"
     }
   },
-  "type": "module"
+  "type": "module",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "@prisma/client",
+      "prisma"
+    ]
+  }
 }
