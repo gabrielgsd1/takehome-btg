@@ -3,6 +3,7 @@ import { ResultPromise } from "@/shared/types/result.js";
 
 export type FindAllReservationsProps = {
   status?: ReservationStatus
+  slotId?: string
   fromDate?: Date
   toDate?: Date
   page?: number

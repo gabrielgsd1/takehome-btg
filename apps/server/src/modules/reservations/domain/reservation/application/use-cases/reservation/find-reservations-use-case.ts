@@ -8,13 +8,20 @@ type FindReservationsProps = {
   passengerId?: string
   fromDate?: Date
   toDate?: Date
-  status: ReservationStatus
+  status?: ReservationStatus
 }
 
 export class FindReservationUseCase {
   constructor(private reservationQueryRepo: IReservationQueryRepository) { }
 
   async execute(props: FindReservationsProps) {
-    return await this.reservationQueryRepo.findAll({ fromDate: props.fromDate, limit: props.limit, page: props.page, status: props.status, toDate: props.toDate })
+    return await this.reservationQueryRepo.findAll({
+      fromDate: props.fromDate,
+      limit: props.limit,
+      page: props.page,
+      slotId: props.slotId,
+      status: props.status,
+      toDate: props.toDate,
+    })
   }
 }
