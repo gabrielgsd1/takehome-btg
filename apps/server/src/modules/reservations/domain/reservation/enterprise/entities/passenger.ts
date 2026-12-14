@@ -1,4 +1,4 @@
-type InstantiatedPassengerProps = {
+type PassengerInstanceProps = {
   id: string
   name: string
   document: string
@@ -14,7 +14,7 @@ export class Passenger {
   public readonly name: string
   public readonly document: string
 
-  constructor(props: InstantiatedPassengerProps) {
+  constructor(props: PassengerInstanceProps) {
     this.id = props.id
     this.document = props.document
     this.name = props.name
