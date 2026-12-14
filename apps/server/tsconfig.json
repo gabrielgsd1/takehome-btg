@@ -4,6 +4,14 @@
     "src/**/*.ts"
   ],
   "compilerOptions": {
+    "paths": {
+      "@/modules/*": [
+        "./src/modules/*"
+      ],
+      "@/shared/*": [
+        "./src/shared/*"
+      ]
+    },
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "resolvePackageJsonExports": true,

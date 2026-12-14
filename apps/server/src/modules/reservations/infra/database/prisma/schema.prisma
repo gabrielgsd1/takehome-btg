@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum SlotType {
+  hangar
+  vip_lounge
+  gate
+}
+
+model Slot {
+  id           String        @id @default(uuid())
+  name         String
+  type         SlotType
+  reservations Reservation[]
+
+  @@map("slots")
+}
+
+model Passenger {
+  id           String        @id @default(uuid())
+  name         String
+  document     String
+  createdAt    DateTime      @default(now())
+  reservations Reservation[]
+
+  @@map("passengers")
+}
+
+enum ReservationStatus {
+  pending
+  confirmed
+  cancelled
+  completed
+  checked_in
+}
+
+model Reservation {
+  id          String            @id @default(uuid())
+  slotId      String
+  passengerId String
+  scheduledTo DateTime
+  status      ReservationStatus
+
+  createdAt   DateTime  @default(now())
+  checkedInAt DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  slot      Slot      @relation(fields: [slotId], references: [id])
+  passenger Passenger @relation(fields: [passengerId], references: [id])
+
+  @@map("reservations")
+}
+
+enum UserRole {
+  admin
+  agent
+  viewer
+}
+
+model User {
+  id                  String               @id @default(uuid())
+  name                String
+  email               String               @unique
+  userRoleAssignments UserRoleAssignment[]
+
+  @@map("users")
+}
+
+model UserRoleAssignment {
+  id     String   @id @default(uuid())
+  userId String
+  user   User     @relation(fields: [userId], references: [id])
+  role   UserRole
+
+  @@map("user_roles")
+}
