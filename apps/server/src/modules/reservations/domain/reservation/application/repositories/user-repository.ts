@@ -2,5 +2,5 @@ import { User } from "@/modules/reservations/domain/reservation/enterprise/entit
 import { ResultPromise } from "@/shared/types/result.js";
 
 export interface IUserRepository {
-  get(): ResultPromise<User>
+  getById(id: string): ResultPromise<User>
 }

@@ -1,6 +1,7 @@
 import { Reservation, ReservationStatus } from "@/modules/reservations/domain/reservation/enterprise/entities/reservation.js";
+import { ResultPromise } from "@/shared/types/result.js";
 
-type FindAllProps = {
+export type FindAllReservationsProps = {
   status?: ReservationStatus
   fromDate?: Date
   toDate?: Date
@@ -8,14 +9,13 @@ type FindAllProps = {
   limit?: number
 }
 
-type CreateProps = {
+type IsAvailableProps = {
   slotId: string
-  passengerId: string
   scheduledTo: Date
 }
-
 export interface IReservationRepository {
-  findAll(props: FindAllProps): Array<Reservation>
-  create(props: CreateProps): Reservation
-  getById(id: string): Reservation | null
+  findAll(props: FindAllReservationsProps): ResultPromise<Array<Reservation>>
+  save(props: Reservation): ResultPromise<Reservation>
+  getById(id: string): ResultPromise<Reservation>
+  isAvailable(props: IsAvailableProps): ResultPromise<boolean>
 }
