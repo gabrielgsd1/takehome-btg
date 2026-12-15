@@ -40,7 +40,11 @@ export function ReservationActions({ reservationId, status }: { reservationId: s
             type="button"
             disabled={acting}
             onClick={() => run(action)}
-            className={action === 'cancel' ? 'border border-red-400 px-3 py-1 text-sm text-red-800' : 'bg-gray-800 px-3 py-1 text-sm text-white'}
+            className={
+              action === 'cancel'
+                ? 'border border-red-400 px-3 py-1 text-sm text-red-800 hover:border-red-600'
+                : 'border border-gray-800 bg-gray-800 px-3 py-1 text-sm text-white hover:border-gray-600'
+            }
           >
             {label}
           </button>

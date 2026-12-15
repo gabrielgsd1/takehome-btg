@@ -49,7 +49,7 @@ pnpm db:migrate
 pnpm db:seed
 ```
 
-Roda `prisma/seed.ts` (via `tsx`): cria os **3 usuários** se a tabela `users` estiver vazia e faz **upsert** dos **6 slots**. Usa o mesmo `ScryptPasswordHasher` da API.
+Roda `prisma/seed.ts` (via `tsx`): cria os **3 usuários** se a tabela `users` estiver vazia, faz **upsert** dos **6 slots** e de **5 reservas** (uma por status). Usa o mesmo `ScryptPasswordHasher` da API.
 
 Na subida do Nest (`pnpm dev` / `pnpm dev:server`), `AuthSeedService` e `ReservationSeedService` chamam a mesma lógica (`database-seed.ts`) — útil em dev sem rodar o CLI.
 

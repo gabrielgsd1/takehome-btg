@@ -56,7 +56,11 @@ export function CreateReservationForm({ slots }: { slots: SlotItemDto[] }) {
       </label>
       <label className="block text-sm">Date & time<input type="datetime-local" required className={field} value={scheduledTo} onChange={(e) => setScheduledTo(e.target.value)} /></label>
       {error ? <p className="text-sm text-red-700">{error}</p> : null}
-      <button type="submit" disabled={loading || !slotId} className="bg-gray-800 px-3 py-1.5 text-sm text-white disabled:opacity-50">
+      <button
+        type="submit"
+        disabled={loading || !slotId}
+        className="border border-gray-800 bg-gray-800 px-3 py-1.5 text-sm text-white hover:border-gray-600 disabled:opacity-50 disabled:hover:outline-none"
+      >
         {loading ? 'Saving…' : 'Create'}
       </button>
     </form>

@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { ReservationsPerPage } from './reservations-per-page'
 import { reservationsListHref, type ReservationsListSearchParams } from './reservations-query'
 
-const linkClass = 'border border-gray-400 px-3 py-1 hover:bg-gray-50'
+const linkClass =
+  'btn-action border border-gray-400 px-3 py-1 hover:border-gray-600 hover:bg-gray-50'
 const disabledClass = 'border border-gray-200 px-3 py-1 text-gray-400'
 
 export function ReservationsPagination({

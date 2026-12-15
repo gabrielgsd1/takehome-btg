@@ -31,7 +31,9 @@ export function ReservationsFilters({
       </select></label>
       <label>From<input type="date" name="fromDate" defaultValue={fromDate} className={field} /></label>
       <label>To<input type="date" name="toDate" defaultValue={toDate} min={fromDate || undefined} className={field} /></label>
-      <button type="submit" className="border border-gray-400 px-3 py-1">Filter</button>
+      <button type="submit" className="border border-gray-400 px-3 py-1 hover:border-gray-600">
+        Filter
+      </button>
     </form>
   )
 }

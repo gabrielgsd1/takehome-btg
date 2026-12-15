@@ -43,7 +43,7 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-lg font-semibold">Reservations</h1>
         {canWriteReservation(session.roles) ? (
-          <Link href="/reservations/new" className="bg-gray-800 px-3 py-1 text-sm text-white">New</Link>
+          <Link href="/reservations/new" className="btn-action border border-gray-800 bg-gray-800 px-3 py-1 text-sm text-white hover:border-gray-600">New</Link>
         ) : null}
       </div>
       <ReservationsFilters

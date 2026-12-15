@@ -50,7 +50,11 @@ export function LoginForm() {
         <label className="block text-sm">Email<input type="email" className={input} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label className="block text-sm">Password<input type="password" className={input} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
         {error ? <p className="text-sm text-red-700">{error}</p> : null}
-        <button type="submit" disabled={loading} className="w-full bg-gray-800 py-2 text-sm text-white">
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full border border-gray-800 bg-gray-800 py-2 text-sm text-white hover:border-gray-600 disabled:hover:outline-none"
+        >
           {loading ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
