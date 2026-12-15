@@ -1,4 +1,8 @@
-import { fail, ok, Result } from "@/shared/types/result.js"
+import { fail, ok, Result } from '@/shared/types/result.js'
+import {
+  InvalidReservationStatusTransitionError,
+  ReservationCancellationWindowExpiredError,
+} from '../errors/reservation.errors.js'
 
 type ReservationInstanceProps = {
   id: string
@@ -17,11 +21,11 @@ type InitReservationProps = {
 }
 
 export type ReservationStatus =
-  'pending' |
-  'confirmed' |
-  'cancelled' |
-  'completed' |
-  'checked_in'
+  | 'pending'
+  | 'confirmed'
+  | 'cancelled'
+  | 'completed'
+  | 'checked_in'
 
 const statusProgressMap: Record<ReservationStatus, Array<ReservationStatus>> = {
   cancelled: [],
@@ -72,12 +76,12 @@ export class Reservation {
       scheduledTo: props.scheduledTo,
       slotId: props.slotId,
       createdAt: new Date(),
-      updatedAt: new Date()
+      updatedAt: new Date(),
     })
   }
 
   canChangeStatus(to: ReservationStatus) {
-    return (statusProgressMap[this.status].includes(to))
+    return statusProgressMap[this.status].includes(to)
   }
 
   isWithinCancelWindow(date: Date) {
@@ -86,10 +90,10 @@ export class Reservation {
 
   cancel(date: Date = new Date()): Result<void> {
     if (!this.canChangeStatus('cancelled')) {
-      return fail(new Error('Cannot cancel reservation'))
+      return fail(new InvalidReservationStatusTransitionError(this.status, 'cancelled'))
     }
     if (!this.isWithinCancelWindow(date)) {
-      return fail(new Error('Cancellation window expired'))
+      return fail(new ReservationCancellationWindowExpiredError())
     }
     this.#status = 'cancelled'
     this.#updatedAt = new Date()
@@ -98,7 +102,7 @@ export class Reservation {
 
   confirm(): Result<void> {
     if (!this.canChangeStatus('confirmed')) {
-      return fail(new Error('Cannot confirm reservation'))
+      return fail(new InvalidReservationStatusTransitionError(this.status, 'confirmed'))
     }
     this.#status = 'confirmed'
     this.#updatedAt = new Date()
@@ -107,7 +111,7 @@ export class Reservation {
 
   complete(): Result<void> {
     if (!this.canChangeStatus('completed')) {
-      return fail(new Error('Cannot complete reservation'))
+      return fail(new InvalidReservationStatusTransitionError(this.status, 'completed'))
     }
     this.#status = 'completed'
     this.#updatedAt = new Date()
@@ -116,7 +120,7 @@ export class Reservation {
 
   checkIn(): Result<void> {
     if (!this.canChangeStatus('checked_in')) {
-      return fail(new Error('Cannot check-in reservation'))
+      return fail(new InvalidReservationStatusTransitionError(this.status, 'checked_in'))
     }
     this.#status = 'checked_in'
     this.#updatedAt = new Date()

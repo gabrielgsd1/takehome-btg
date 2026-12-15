@@ -19,8 +19,8 @@ export class ListReservationsController {
       page: query.page,
       limit: query.perPage,
       slotId: query.slotId,
-      fromDate: query.date,
-      toDate: query.date,
+      fromDate: query.fromDate,
+      toDate: query.toDate,
       status: query.status,
     })
 
