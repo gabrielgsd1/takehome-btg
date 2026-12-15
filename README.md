@@ -13,10 +13,11 @@ Na raiz do repositório:
 
 ```bash
 pnpm install
+cp apps/server/.env.example apps/server/.env   # primeira vez
 pnpm dev  # Roda o BE e FE
 ```
 
-Isso compila o package `schema`, sobe o **API** em `http://localhost:3001` e o **frontend** em `http://localhost:3000`.
+Isso compila o package `schema`, gera o **Prisma Client** (`postinstall` do server), sobe o **API** em `http://localhost:3001` e o **frontend** em `http://localhost:3000`.
 
 Scripts úteis:
 
@@ -53,10 +54,13 @@ Na subida do Nest (`pnpm dev` / `pnpm dev:server`), `AuthSeedService` e `Reserva
 
 ```bash
 pnpm install
+cp apps/server/.env.example apps/server/.env
 pnpm db:migrate
 pnpm db:seed
 pnpm dev
 ```
+
+O `pnpm install` roda `prisma generate` no server. Se o SQLite nativo falhar: `pnpm rebuild better-sqlite3` (na raiz).
 
 **Banco limpo:**
 

@@ -22,6 +22,10 @@
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+    "db:generate": "prisma generate --config src/modules/reservations/infra/database/prisma.config.ts",
+    "postinstall": "pnpm db:generate",
+    "predb:migrate": "pnpm db:generate",
+    "predb:seed": "pnpm db:generate",
     "db:migrate": "cd src/modules/reservations/infra/database && prisma migrate deploy --config prisma.config.ts",
     "db:seed": "cd src/modules/reservations/infra/database && prisma db seed --config prisma.config.ts"
   },

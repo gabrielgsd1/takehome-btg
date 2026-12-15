@@ -1,4 +1,3 @@
-import 'dotenv/config'
 import { ScryptPasswordHasher } from '../../../../auth/infra/crypto/scrypt-password-hasher.js'
 import { runDatabaseSeed } from '../../seed/database-seed.js'
 import { createPrismaClient } from '../create-prisma-client.js'
