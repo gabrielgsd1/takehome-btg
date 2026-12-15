@@ -12,8 +12,11 @@ Monorepo utilizando PNPM workspace com **NestJS** (DDD + Prisma + Vitest) e **Ne
 Na raiz do repositório:
 
 ```bash
-pnpm install
-cp apps/server/.env.example apps/server/.env   # primeira vez
+cp apps/server/.env.example apps/server/.env  &&# primeira vez
+pnpm install &&
+pnpm rebuild better-sqlite3 &&
+pnpm db:migrate &&
+pnpm db:seed &&
 pnpm dev  # Roda o BE e FE
 ```
 
@@ -149,10 +152,13 @@ Ao confirmar, o use case publica `ReservationConfirmedEvent` via porta `DomainEv
 
 ## O que faria com mais tempo
 
+- Adicionaria algo como Tanstack React Query para caching das requisições e melhor manuseio de chamadas
+- Validação mais robusta de slot (mínimo meia hora de antecedência, por exemplo)
+- Slot com duração: e.g. um passageiro pode entrar às 14:00 e sair as 14:30, o próximo slot disponível seria só as 14:30
+- Melhorias na estilização para uma melhor UX
 - Constraint único / transação para **race** em conflito de slot (hoje há check + comentário no repositório).
 - Testes de integração para confirm/cancel e mais use cases.
 - Paginação visível na UI e filtro por **status** já exposto na API (FE já filtra).
-- Alinhar verbos HTTP ao PDF (`PATCH`/`DELETE`) se o avaliador for rígido no contrato.
 - `loading.tsx` / `error.tsx` por segmento no App Router.
 
 ## Estrutura (backend)
@@ -163,7 +169,3 @@ apps/server/src/modules/reservations/
   infra/           # Prisma, seed, event publisher
   interfaces/http/ # controllers + presenters
 ```
-
-## Introdução pessoal
-
-Este projeto foi desenvolvido como take-home técnico; o README documenta como executar, testar e as escolhas assumidas acima.

@@ -1,12 +1,7 @@
 import {
   createReservationResponseSchema,
-  getReservationResponseSchema,
-  listReservationsResponseSchema,
-  listSlotsResponseSchema,
   sessionResponseSchema,
   type CreateReservationDto,
-  type ListReservationsDto,
-  type SlotItemDto,
 } from '@takehome-btg/schema'
 import type { ReservationAction } from '@/lib/reservation-status'
 import type { AuthSession } from '@/lib/auth-session'
@@ -76,27 +71,6 @@ export async function apiFetch(path: string, init?: RequestInit) {
     throw new ApiError(errorMessage(body, res.statusText || 'API error'), res.status, body)
   }
   return res
-}
-
-export async function listReservations(query: ListReservationsDto = { page: 1, perPage: 20 }) {
-  const params = new URLSearchParams({ page: String(query.page), perPage: String(query.perPage) })
-  if (query.slotId) params.set('slotId', query.slotId)
-  if (query.status) params.set('status', query.status)
-  if (query.fromDate) params.set('fromDate', query.fromDate.toISOString())
-  if (query.toDate) params.set('toDate', query.toDate.toISOString())
-  const res = await apiFetch(`/reservations?${params}`)
-  const body: unknown = await res.json()
-  const parsed = listReservationsResponseSchema.safeParse(body)
-  if (!parsed.success) throw new ApiError('Invalid server response', res.status, body)
-  return parsed.data
-}
-
-export async function listSlots(): Promise<SlotItemDto[]> {
-  const res = await apiFetch('/slots')
-  const body: unknown = await res.json()
-  const parsed = listSlotsResponseSchema.safeParse(body)
-  if (!parsed.success) throw new ApiError('Invalid server response', res.status, body)
-  return parsed.data.result
 }
 
 export async function createReservation(input: CreateReservationDto) {

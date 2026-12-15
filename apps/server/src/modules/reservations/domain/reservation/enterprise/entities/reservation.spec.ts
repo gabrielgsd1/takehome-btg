@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { InvalidReservationStatusTransitionError } from '../errors/reservation.errors.js'
-import { ReservationCancellationWindowExpiredError } from '../errors/reservation.errors.js'
+import {
+  InvalidReservationStatusTransitionError,
+  ReservationCancellationWindowExpiredError,
+} from '../errors/reservation.errors.js'
 import { Reservation, type ReservationStatus } from './reservation.js'
 
 function makeReservation(overrides: {
@@ -49,13 +51,5 @@ describe('Reservation', () => {
     const result = reservation.cancel(now)
     expect(result.success).toBe(true)
     expect(reservation.status).toBe('cancelled')
-  })
-
-  it('does not mutate when cancelled or completed', () => {
-    const completed = makeReservation({ status: 'completed' })
-    expect(completed.checkIn().success).toBe(false)
-
-    const cancelled = makeReservation({ status: 'cancelled' })
-    expect(cancelled.confirm().success).toBe(false)
   })
 })

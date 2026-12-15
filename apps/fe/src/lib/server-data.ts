@@ -1,10 +1,8 @@
 import 'server-only'
 import {
-  createReservationResponseSchema,
   getReservationResponseSchema,
   listReservationsResponseSchema,
   listSlotsResponseSchema,
-  type CreateReservationDto,
   type ListReservationsDto,
 } from '@takehome-btg/schema'
 import { cookies } from 'next/headers'

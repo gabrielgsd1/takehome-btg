@@ -1,15 +1,20 @@
 import Link from 'next/link'
-import type { ListReservationsDto } from '@takehome-btg/schema'
 import { reservationStatusEnum } from '@takehome-btg/schema'
 import { canWriteReservation, requireServerSession } from '@/lib/auth-server'
 import { parseFromDateParam, parseToDateParam } from '@/lib/format-date'
 import { serverListReservations, serverListSlots } from '@/lib/server-data'
 import { ReservationsFilters } from './reservations-filters'
+import { ReservationsPagination } from './reservations-pagination'
+import {
+  parseReservationsPage,
+  parseReservationsPerPage,
+  type ReservationsListSearchParams,
+} from './reservations-query'
 import { ReservationsTable } from './reservations-table'
 
-type SearchParams = Promise<{ slotId?: string; fromDate?: string; toDate?: string; status?: string }>
+type SearchParams = Promise<ReservationsListSearchParams>
 
-function parseStatusParam(value?: string): ListReservationsDto['status'] | undefined {
+function parseStatusParam(value?: string) {
   if (!value?.trim()) return undefined
   const parsed = reservationStatusEnum.safeParse(value.trim())
   return parsed.success ? parsed.data : undefined
@@ -18,11 +23,14 @@ function parseStatusParam(value?: string): ListReservationsDto['status'] | undef
 export default async function ReservationsPage({ searchParams }: { searchParams: SearchParams }) {
   const session = await requireServerSession()
   const params = await searchParams
+  const page = parseReservationsPage(params.page)
+  const perPage = parseReservationsPerPage(params.perPage)
+
   const [slots, reservations] = await Promise.all([
     serverListSlots(),
     serverListReservations({
-      page: 1,
-      perPage: 20,
+      page,
+      perPage,
       slotId: params.slotId?.trim() || undefined,
       status: parseStatusParam(params.status),
       fromDate: parseFromDateParam(params.fromDate),
@@ -45,7 +53,15 @@ export default async function ReservationsPage({ searchParams }: { searchParams:
         fromDate={params.fromDate ?? ''}
         toDate={params.toDate ?? ''}
       />
-      <ReservationsTable items={reservations.result} />
+      <div>
+        <ReservationsTable items={reservations.result} />
+        <ReservationsPagination
+          filters={params}
+          count={reservations.count}
+          page={reservations.page}
+          perPage={reservations.perPage}
+        />
+      </div>
     </div>
   )
 }
