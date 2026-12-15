@@ -1,4 +1,6 @@
+import { ReservationNotFoundError } from '@/modules/reservations/domain/reservation/application/errors/reservation-not-found-error.js'
 import type { IReservationRepository, FindAllReservationsProps } from '@/modules/reservations/domain/reservation/application/repositories/reservation-repository.js'
+import { PersistenceError } from '@/modules/reservations/infra/database/errors/persistence-error.js'
 import { fail, ok } from '@/shared/types/result.js'
 import prisma from '../prisma-client.js'
 import { toDomainReservation, toPrismaReservationUpsert } from '../mappers/reservation.mapper.js'
@@ -25,7 +27,7 @@ export class PrismaReservationRepository implements IReservationRepository {
       })
       return ok(rows.map(toDomainReservation))
     } catch (error) {
-      return fail(error instanceof Error ? error : new Error('Failed to list reservations'))
+      return fail(new PersistenceError('Failed to list reservations', error))
     }
   }
 
@@ -43,20 +45,22 @@ export class PrismaReservationRepository implements IReservationRepository {
       })
       return ok(toDomainReservation(row))
     } catch (error) {
-      return fail(error instanceof Error ? error : new Error('Failed to save reservation'))
+      return fail(new PersistenceError('Failed to save reservation', error))
     }
   }
 
   async getById(id: string) {
     try {
       const row = await prisma.reservation.findUnique({ where: { id } })
-      if (!row) return fail(new Error('Reservation not found'))
+      if (!row) return fail(new ReservationNotFoundError())
       return ok(toDomainReservation(row))
     } catch (error) {
-      return fail(error instanceof Error ? error : new Error('Failed to get reservation'))
+      return fail(new PersistenceError('Failed to get reservation', error))
     }
   }
 
+  // Availability is checked before insert; without a DB unique constraint on (slotId, scheduledTo)
+  // two concurrent creates could still race. Production would use a transaction + unique index or serializable isolation.
   async isAvailable({ slotId, scheduledTo }: { slotId: string; scheduledTo: Date }) {
     try {
       const conflict = await prisma.reservation.findFirst({
@@ -68,7 +72,7 @@ export class PrismaReservationRepository implements IReservationRepository {
       })
       return ok(!conflict)
     } catch (error) {
-      return fail(error instanceof Error ? error : new Error('Failed to check availability'))
+      return fail(new PersistenceError('Failed to check availability', error))
     }
   }
 }
