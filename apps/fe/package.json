@@ -3,12 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prebuild": "pnpm --filter @takehome-btg/schema build",
+    "predev": "pnpm --filter @takehome-btg/schema build",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "server-only": "^0.0.1",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
