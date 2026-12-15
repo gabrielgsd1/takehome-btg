@@ -59,8 +59,6 @@ export class PrismaReservationRepository implements IReservationRepository {
     }
   }
 
-  // Availability is checked before insert; without a DB unique constraint on (slotId, scheduledTo)
-  // two concurrent creates could still race. Production would use a transaction + unique index or serializable isolation.
   async isAvailable({ slotId, scheduledTo }: { slotId: string; scheduledTo: Date }) {
     try {
       const conflict = await prisma.reservation.findFirst({

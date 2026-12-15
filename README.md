@@ -156,9 +156,7 @@ Ao confirmar, o use case publica `ReservationConfirmedEvent` via porta `DomainEv
 - Validação mais robusta de slot (mínimo meia hora de antecedência, por exemplo)
 - Slot com duração: e.g. um passageiro pode entrar às 14:00 e sair as 14:30, o próximo slot disponível seria só as 14:30
 - Melhorias na estilização para uma melhor UX
-- Constraint único / transação para **race** em conflito de slot (hoje há check + comentário no repositório).
 - Testes de integração para confirm/cancel e mais use cases.
-- Paginação visível na UI e filtro por **status** já exposto na API (FE já filtra).
 - `loading.tsx` / `error.tsx` por segmento no App Router.
 
 ## Estrutura (backend)
