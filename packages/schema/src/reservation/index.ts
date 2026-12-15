@@ -18,6 +18,7 @@ import {
   GetReservationResponseDto,
 } from './get.js'
 import { reservationStatusEnum } from './status.js'
+import { listSlotsResponseSchema, slotItemSchema, type ListSlotsResponseDto, type SlotItemDto } from './slots.js'
 
 export { reservationStatusEnum }
 
@@ -27,6 +28,8 @@ export { type CreateReservationDto }
 export { type CreateReservationResponseDto }
 export { type ListReservationsDto }
 export { type ListReservationsResponseDto }
+export { type SlotItemDto }
+export { type ListSlotsResponseDto }
 
 export {
   createReservationSchema,
@@ -36,6 +39,8 @@ export {
   reservationListItemResponseSchema,
   getReservationSchema,
   getReservationResponseSchema,
+  listSlotsResponseSchema,
+  slotItemSchema,
 }
 
 export { apiResultSchema, apiPaginatedResultSchema, paginationMetaSchema } from '../http/api-response.js'

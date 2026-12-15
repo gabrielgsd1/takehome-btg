@@ -4,7 +4,8 @@ import { reservationStatusEnum } from './status.js'
 
 export const listReservationsSchema = z.object({
   status: reservationStatusEnum.optional(),
-  date: z.coerce.date().optional(),
+  fromDate: z.coerce.date().optional(),
+  toDate: z.coerce.date().optional(),
   slotId: z.uuid().optional(),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
