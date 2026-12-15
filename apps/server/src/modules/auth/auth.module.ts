@@ -39,8 +39,8 @@ const JWT_EXPIRES_IN = (process.env.JWT_EXPIRES_IN ?? '1d') as `${number}d`
     },
     {
       provide: AuthSeedService,
-      useFactory: (users, passwords) => new AuthSeedService(users, passwords),
-      inject: [USER_REPO, PASSWORD_HASHER],
+      useFactory: (passwords) => new AuthSeedService(passwords),
+      inject: [PASSWORD_HASHER],
     },
   ],
   exports: [JwtAuthGuard, RolesGuard, TOKEN_SERVICE, PASSWORD_HASHER, USER_REPO],

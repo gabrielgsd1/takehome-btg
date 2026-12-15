@@ -7,7 +7,9 @@
     "test": "pnpm --filter @takehome-btg/server test",
     "dev": "pnpm --filter @takehome-btg/schema build && pnpm --parallel --filter @takehome-btg/schema --filter server --filter fe dev",
     "dev:server": "pnpm --filter server dev",
-    "dev:fe": "pnpm --filter fe dev"
+    "dev:fe": "pnpm --filter fe dev",
+    "db:migrate": "pnpm --filter @takehome-btg/server db:migrate",
+    "db:seed": "pnpm --filter @takehome-btg/server db:seed"
   },
   "keywords": [],
   "author": "",

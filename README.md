@@ -32,11 +32,41 @@ O Prisma usa SQLite em `apps/server/src/modules/reservations/infra/database/pris
 Migrations (a partir de `apps/server/src/modules/reservations/infra/database`):
 
 ```bash
-cd apps/server/src/modules/reservations/infra/database
-npx prisma migrate deploy
+pnpm db:migrate
+# ou, no diretório do Prisma:
+# cd apps/server/src/modules/reservations/infra/database && npx prisma migrate deploy --config prisma.config.ts
 ```
 
-Na primeira subida, o **seed** cria usuários e slots automaticamente.
+### Seed (dados de demonstração)
+
+**Comando oficial (Prisma):**
+
+```bash
+pnpm db:seed
+```
+
+Roda `prisma/seed.ts` (via `tsx`): cria os **3 usuários** se a tabela `users` estiver vazia e faz **upsert** dos **6 slots**. Usa o mesmo `ScryptPasswordHasher` da API.
+
+Na subida do Nest (`pnpm dev` / `pnpm dev:server`), `AuthSeedService` e `ReservationSeedService` chamam a mesma lógica (`database-seed.ts`) — útil em dev sem rodar o CLI.
+
+**Primeira vez (migrate + seed):**
+
+```bash
+pnpm install
+pnpm db:migrate
+pnpm db:seed
+pnpm dev
+```
+
+**Banco limpo:**
+
+```bash
+rm -f apps/server/src/modules/reservations/infra/database/prisma/btg.db
+pnpm db:migrate
+pnpm db:seed
+```
+
+Dados e senhas: seção [Credenciais de teste](#credenciais-de-teste-seed) abaixo. Código: `infra/seed/seed-data.ts`.
 
 ## Variáveis de ambiente
 
