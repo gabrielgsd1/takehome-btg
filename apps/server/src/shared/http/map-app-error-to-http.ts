@@ -9,8 +9,18 @@ const STATUS = {
   internal: HttpStatus.INTERNAL_SERVER_ERROR,
 } as const
 
+function isAppError(error: Error): error is AppError {
+  if (error instanceof AppError) return true
+  const candidate = error as AppError
+  return (
+    typeof candidate.code === 'string' &&
+    typeof candidate.category === 'string' &&
+    candidate.category in STATUS
+  )
+}
+
 export function throwFromAppError(error: Error): never {
-  if (error instanceof AppError) {
+  if (isAppError(error)) {
     throw new HttpException(
       { code: error.code, message: error.message },
       STATUS[error.category],
